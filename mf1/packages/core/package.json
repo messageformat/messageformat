@@ -24,9 +24,12 @@
   },
   "type": "commonjs",
   "main": "lib/messageformat.js",
+  "types": "index.d.ts",
   "browser": "./messageformat.js",
   "files": [
+    "compile-module.d.ts",
     "compile-module.js",
+    "index.d.ts",
     "lib/",
     "messageformat.js"
   ],
