@@ -25,7 +25,48 @@
   "type": "commonjs",
   "main": "lib/messageformat.js",
   "browser": "./messageformat.js",
+  "exports": {
+    ".": {
+      "browser": "./messageformat.js",
+      "import": {
+        "types": "./lib/messageformat.d.mts",
+        "default": "./lib/messageformat.js"
+      },
+      "require": {
+        "types": "./lib/messageformat.d.ts",
+        "default": "./lib/messageformat.js"
+      },
+      "default": "./lib/messageformat.js"
+    },
+    "./compile-module": {
+      "import": {
+        "types": "./lib/compile-module.d.mts",
+        "default": "./compile-module.js"
+      },
+      "require": {
+        "types": "./compile-module.d.ts",
+        "default": "./compile-module.js"
+      },
+      "default": "./compile-module.js"
+    },
+    "./lib/compiler": {
+      "types": "./lib/compiler.d.ts",
+      "default": "./lib/compiler.js"
+    },
+    "./lib/messageformat": {
+      "types": "./lib/messageformat.d.ts",
+      "default": "./lib/messageformat.js"
+    },
+    "./lib/compile-module": {
+      "types": "./lib/compile-module.d.ts",
+      "default": "./lib/compile-module.js"
+    },
+    "./lib/*": "./lib/*",
+    "./messageformat.js": "./messageformat.js",
+    "./package.json": "./package.json"
+  },
   "files": [
+    "compile-module.d.ts",
     "compile-module.js",
     "lib/",
     "messageformat.js"
@@ -40,7 +81,8 @@
   },
   "scripts": {
     "build": "rollup -c",
-    "postbuild": "tsc -p tsconfig.declarations.json",
+    "postbuild": "tsc -p tsconfig.declarations.json && node scripts/esm-declarations.mjs",
+    "check:deno-types": "node scripts/check-deno-types.mjs",
     "extract-api": "api-extractor run --verbose"
   }
 }
