@@ -8,6 +8,16 @@ import { parseNumberPattern } from './parse-pattern.js';
 import { parseNumberSkeleton } from './parse-skeleton.js';
 import { Skeleton } from './types/skeleton.js';
 
+// Manual rounding would hide the input from Intl's roundingMode. Keep it
+// for increments Intl can't express and when scaling changes the increment.
+function useNativeIncrement(skeleton: Skeleton, opt: Intl.NumberFormatOptions) {
+  return (
+    opt.roundingIncrement &&
+    (skeleton.scale ?? 1) === 1 &&
+    (!opt.notation || opt.notation === 'standard')
+  );
+}
+
 const ignoreUnsupported = ['affix', 'precision-increment', 'scale'];
 
 /**
@@ -54,8 +64,12 @@ export function getNumberFormatter(
       onError(new UnsupportedError(stem, option));
     }
   });
-  const mod = getNumberFormatModifier(skeleton);
   const nf = new Intl.NumberFormat(locales, opt);
+  const mod =
+    useNativeIncrement(skeleton, opt) &&
+    nf.resolvedOptions().roundingIncrement === opt.roundingIncrement
+      ? (n: number) => n
+      : getNumberFormatModifier(skeleton);
   if (skeleton.affix) {
     const [p0, p1] = skeleton.affix.pos;
     const [n0, n1] = skeleton.affix.neg || ['', ''];
@@ -131,7 +145,11 @@ export function getNumberFormatterSource(
 
   let res = 'nf.format(value)';
   if (modSrc) {
-    lines.push(`var mod = ${modSrc};`);
+    // Check support where the generated formatter runs.
+    const mod = useNativeIncrement(skeleton, opt)
+      ? `nf.resolvedOptions().roundingIncrement === opt.roundingIncrement ? function(n) { return n; } : ${modSrc}`
+      : modSrc;
+    lines.push(`var mod = ${mod};`);
     res = 'nf.format(mod(value))';
   }
   if (skeleton.affix) {
