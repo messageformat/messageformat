@@ -41,6 +41,13 @@ const tests: {
   precision: {
     'precision-increment/0.05': [0.42, '0.4'],
     'precision-increment/1': [4.2, '4'],
+    ...('roundingIncrement' in new Intl.NumberFormat().resolvedOptions()
+      ? {
+          'precision-increment/5 rounding-mode-floor': [-10, '-10'],
+          'precision-increment/5 rounding-mode-ceiling': [1, '5'],
+          'precision-increment/5 rounding-mode-half-even': [12.5, '10']
+        }
+      : {}),
     'precision-increment/10 scale/100': [42, '4,000'],
     '.00+': [42, '42.00'],
     '.##': [42.1234, '42.12'],
