@@ -338,7 +338,9 @@ export const testCases: Record<string, TestCase[]> = {
       src: '{P, number, percent} complete',
       exp: [
         [{ P: 1 }, /^100( |\xa0)?% complete$/],
-        [{ P: 0.99 }, /^99( |\xa0)?% complete$/]
+        [{ P: 0.99 }, /^99( |\xa0)?% complete$/],
+        [{ P: 0.1234 }, /^12( |\xa0)?% complete$/],
+        [{ P: 0.999 }, /^100( |\xa0)?% complete$/]
       ]
       // IE 11 may insert a space or non-breaking space before the % char
     },
@@ -348,6 +350,17 @@ export const testCases: Record<string, TestCase[]> = {
         [{ P: 1 }, /^10\D?%$/],
         [{ P: 0.99 }, /^9.9\D?%$/]
       ]
+    },
+    {
+      src: '{P, number, ::percent scale/100}',
+      exp: [
+        [{ P: 1 }, /^100\D?%$/],
+        [{ P: 0.1234 }, /^12.34\D?%$/]
+      ]
+    },
+    {
+      src: '{P, number, ::%x100 .0}',
+      exp: [[{ P: 0.1234 }, /^12.3\D?%$/]]
     },
     {
       src: 'The total is {V, number, currency}.',
