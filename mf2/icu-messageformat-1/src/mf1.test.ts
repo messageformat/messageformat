@@ -386,6 +386,33 @@ export const testCases: Record<string, TestCase[]> = {
       locale: 'fi',
       src: 'Kello on nyt {T, time}',
       exp: [[{ T: 978384385000 }, /^Kello on nyt \d\d?.\d\d.25/]]
+    },
+    {
+      src: 'Lunch is at {T, time, short}',
+      exp: [
+        [
+          { T: new Date(2016, 1, 21, 12, 30, 15) },
+          `Lunch is at ${new Date(2016, 1, 21, 12, 30, 15).toLocaleTimeString('en', { hour: 'numeric', minute: 'numeric' })}`
+        ]
+      ]
+    },
+    {
+      src: 'Lunch is at {T, time, long}',
+      exp: [
+        [
+          { T: new Date(2016, 1, 21, 12, 30, 15) },
+          `Lunch is at ${new Date(2016, 1, 21, 12, 30, 15).toLocaleTimeString('en', { hour: 'numeric', minute: 'numeric', second: 'numeric', timeZoneName: 'short' })}`
+        ]
+      ]
+    },
+    {
+      src: 'Lunch is at {T, time, full}',
+      exp: [
+        [
+          { T: new Date(2016, 1, 21, 12, 30, 15) },
+          `Lunch is at ${new Date(2016, 1, 21, 12, 30, 15).toLocaleTimeString('en', { hour: 'numeric', minute: 'numeric', second: 'numeric', timeZoneName: 'long' })}`
+        ]
+      ]
     }
   ],
 
