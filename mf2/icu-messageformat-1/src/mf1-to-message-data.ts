@@ -193,11 +193,11 @@ function tokenToFunctionRef(token: AST.FunctionArg): {
       switch (argStyle) {
         case 'full':
           options['precision'] = { type: 'literal', value: 'second' };
-          options['timeZoneName'] = { type: 'literal', value: 'long' };
+          options['timeZoneStyle'] = { type: 'literal', value: 'long' };
           break;
         case 'long':
           options['precision'] = { type: 'literal', value: 'second' };
-          options['timeZoneName'] = { type: 'literal', value: 'short' };
+          options['timeZoneStyle'] = { type: 'literal', value: 'short' };
           break;
         case '':
         case 'medium':
