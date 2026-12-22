@@ -91,6 +91,7 @@ function parseNumberArgStyle(argStyle: string): MF.FunctionRef {
             continue loop;
           case 'percent':
             name = 'mf1:unit';
+            options['unit'] = { type: 'literal', value: 'percent' };
             key = 'mf1:scale';
             value = '100';
             if (Object.hasOwn(options, key)) continue loop;
@@ -174,7 +175,8 @@ function tokenToFunctionRef(token: AST.FunctionArg): {
               name: 'mf1:unit',
               options: {
                 unit: { type: 'literal', value: 'percent' },
-                'mf1:scale': { type: 'literal', value: '100' }
+                'mf1:scale': { type: 'literal', value: '100' },
+                maximumFractionDigits: { type: 'literal', value: '0' }
               }
             },
             attributes
