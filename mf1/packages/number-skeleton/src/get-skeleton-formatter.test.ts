@@ -80,6 +80,21 @@ const tests: {
     'rounding-mode-up': [42, '42']
   },
   errors: {
+    'measure-unit/length-furlong .00': [
+      42,
+      '42.00',
+      [{ source: 'length-furlong' }]
+    ],
+    'unit/furlong-per-second': [
+      42,
+      '42',
+      [{ stem: 'concise-unit', source: 'furlong-per-second' }]
+    ],
+    'unit/meter-per-second-per-hour': [
+      42,
+      '42',
+      [{ stem: 'concise-unit', source: 'meter-per-second-per-hour' }]
+    ],
     '/': [42, '42', [{ code: 'BAD_STEM', stem: '' }]],
     foo: [42, '42', [{ code: 'BAD_STEM', stem: 'foo' }]],
     currency: [42, '42', [{ code: 'MISSING_OPTION', stem: 'currency' }]],

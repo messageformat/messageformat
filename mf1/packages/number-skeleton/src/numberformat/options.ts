@@ -83,16 +83,20 @@ export function getNumberFormatOptions(
       opt.currency = unit.currency;
       break;
     case 'measure-unit': {
-      opt.style = 'unit';
       const jsUnit = unit.unit.replace(/^[^-]+-/, '');
-      if (Intl.supportedValuesOf('unit').includes(jsUnit)) opt.unit = jsUnit;
-      else onError(unit.style, unit.unit);
+      if (Intl.supportedValuesOf('unit').includes(jsUnit)) {
+        opt.style = 'unit';
+        opt.unit = jsUnit;
+      } else {
+        onError(unit.style, unit.unit);
+      }
       break;
     }
     case 'concise-unit': {
-      opt.style = 'unit';
       const supported = Intl.supportedValuesOf('unit');
-      if (unit.unit.split('-per-').every(part => supported.includes(part))) {
+      const parts = unit.unit.split('-per-');
+      if (parts.length <= 2 && parts.every(part => supported.includes(part))) {
+        opt.style = 'unit';
         opt.unit = unit.unit;
       } else {
         onError(unit.style, unit.unit);
